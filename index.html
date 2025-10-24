@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .main-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .menu-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .menu-btn:active {
+            transform: translateY(-2px);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .patient-list {
+            margin-top: 30px;
+        }
+
+        .patient-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .patient-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .patient-card p {
+            color: #555;
+            margin: 5px 0;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .search-result {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Hospital Management System</h1>
+            <p>Efficient Patient Care & Records Management</p>
+        </div>
+
+        <div class="main-content">
+            <div id="mainMenu" class="section active">
+                <div class="menu">
+                    <button class="menu-btn" onclick="showSection('addPatient')">➕ Add Patient</button>
+                    <button class="menu-btn" onclick="showSection('searchPatient')">🔍 Search Patient</button>
+                    <button class="menu-btn" onclick="showSection('deletePatient')">🗑️ Delete Patient</button>
+                    <button class="menu-btn" onclick="showSection('displayPatients')">📋 Display All Patients</button>
+                </div>
+            </div>
+
+            <div id="addPatient" class="section">
+                <button class="back-btn" onclick="showSection('mainMenu')">← Back to Menu</button>
+                <h2 style="color: #667eea; margin-bottom: 20px;">Add New Patient</h2>
+                <div id="addMessage"></div>
+                <form onsubmit="addPatient(event)">
+                    <div class="form-group">
+                        <label>Patient ID:</label>
+                        <input type="text" id="addId" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Name:</label>
+                        <input type="text" id="addName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age:</label>
+                        <input type="number" id="addAge" required min="0" max="150">
+                    </div>
+                    <div class="form-group">
+                        <label>Disease:</label>
+                        <input type="text" id="addDisease" required>
+                    </div>
+                    <button type="submit" class="btn">Add Patient</button>
+                    <button type="reset" class="btn btn-secondary">Clear Form</button>
+                </form>
+            </div>
+
+            <div id="searchPatient" class="section">
+                <button class="back-btn" onclick="showSection('mainMenu')">← Back to Menu</button>
+                <h2 style="color: #667eea; margin-bottom: 20px;">Search Patient</h2>
+                <div id="searchMessage"></div>
+                <form onsubmit="searchPatient(event)">
+                    <div class="form-group">
+                        <label>Patient ID:</label>
+                        <input type="text" id="searchId" required>
+                    </div>
+                    <button type="submit" class="btn">Search</button>
+                </form>
+                <div id="searchResult"></div>
+            </div>
+
+            <div id="deletePatient" class="section">
+                <button class="back-btn" onclick="showSection('mainMenu')">← Back to Menu</button>
+                <h2 style="color: #667eea; margin-bottom: 20px;">Delete Patient</h2>
+                <div id="deleteMessage"></div>
+                <form onsubmit="deletePatient(event)">
+                    <div class="form-group">
+                        <label>Patient ID:</label>
+                        <input type="text" id="deleteId" required>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Delete Patient</button>
+                </form>
+            </div>
+
+            <div id="displayPatients" class="section">
+                <button class="back-btn" onclick="showSection('mainMenu')">← Back to Menu</button>
+                <h2 style="color: #667eea; margin-bottom: 20px;">All Patients</h2>
+                <div id="patientsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let patients = {};
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            if (sectionId === 'displayPatients') {
+                displayAllPatients();
+            }
+            
+            clearMessages();
+        }
+
+        function clearMessages() {
+            document.querySelectorAll('[id$="Message"]').forEach(msg => msg.innerHTML = '');
+            document.getElementById('searchResult').innerHTML = '';
+        }
+
+        function showMessage(elementId, message, type) {
+            const el = document.getElementById(elementId);
+            el.innerHTML = `<div class="message ${type}">${message}</div>`;
+            setTimeout(() => el.innerHTML = '', 3000);
+        }
+
+        function addPatient(e) {
+            e.preventDefault();
+            const id = document.getElementById('addId').value;
+            const name = document.getElementById('addName').value;
+            const age = document.getElementById('addAge').value;
+            const disease = document.getElementById('addDisease').value;
+
+            if (patients[id]) {
+                showMessage('addMessage', '⚠️ Patient with this ID already exists!', 'error');
+                return;
+            }
+
+            patients[id] = { id, name, age, disease };
+            showMessage('addMessage', '✅ Patient added successfully!', 'success');
+            e.target.reset();
+        }
+
+        function searchPatient(e) {
+            e.preventDefault();
+            const id = document.getElementById('searchId').value;
+            const patient = patients[id];
+
+            if (patient) {
+                document.getElementById('searchResult').innerHTML = `
+                    <div class="search-result">
+                        <h3>Patient Found!</h3>
+                        <p><strong>ID:</strong> ${patient.id}</p>
+                        <p><strong>Name:</strong> ${patient.name}</p>
+                        <p><strong>Age:</strong> ${patient.age}</p>
+                        <p><strong>Disease:</strong> ${patient.disease}</p>
+                    </div>
+                `;
+            } else {
+                showMessage('searchMessage', '❌ Patient not found!', 'error');
+            }
+        }
+
+        function deletePatient(e) {
+            e.preventDefault();
+            const id = document.getElementById('deleteId').value;
+
+            if (patients[id]) {
+                delete patients[id];
+                showMessage('deleteMessage', '✅ Patient deleted successfully!', 'success');
+                document.getElementById('deleteId').value = '';
+            } else {
+                showMessage('deleteMessage', '❌ Patient not found!', 'error');
+            }
+        }
+
+        function displayAllPatients() {
+            const listDiv = document.getElementById('patientsList');
+            const patientIds = Object.keys(patients);
+
+            if (patientIds.length === 0) {
+                listDiv.innerHTML = '<p style="text-align: center; color: #999;">No patients registered yet.</p>';
+                return;
+            }
+
+            let html = '<div class="patient-list">';
+            patientIds.forEach(id => {
+                const p = patients[id];
+                html += `
+                    <div class="patient-card">
+                        <h3>👤 ${p.name}</h3>
+                        <p><strong>Patient ID:</strong> ${p.id}</p>
+                        <p><strong>Age:</strong> ${p.age} years</p>
+                        <p><strong>Disease:</strong> ${p.disease}</p>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            listDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
